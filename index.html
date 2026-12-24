@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Hà Nội Phố VI – 36 Phố Phường</title>
+<meta name="description" content="Game 3D trên trình duyệt: dạo phố cổ Hà Nội dựng từ dữ liệu OpenStreetMap.">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="./assets/1-CKMLQzZp.webp">
+  <script type="module" crossorigin src="./assets/index-rRN-UKOD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-IyWurkPW.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden>
+  <div id="hurt"></div>
+  <div id="place"><div id="street">Hà Nội</div><div id="sub"><span id="clock"></span><span id="money"></span></div></div>
+  <div id="left"><canvas id="minimap" width="400" height="400"></canvas><div class="meter"><i id="hp"></i></div><div class="meter thin"><i id="st"></i></div></div>
+  <div id="speed" hidden><b id="kmh">0</b><span>km/h</span></div>
+  <div id="prompt" hidden></div><div id="toast" role="status"></div>
+  <div id="card"><strong id="cname"></strong><p id="cdesc"></p><small id="ccount"></small></div>
+</div>
+<div id="mapview" hidden><canvas id="bigmap"></canvas><div id="maphead"><span id="mapcount"></span><button id="mapclose">Đóng bản đồ</button></div></div>
+<div id="menu" class="main">
+  <img class="art" src="./assets/4-D4yWKi_v.webp" alt="">
+  <div class="in">
+  <h1 id="title">Hà Nội Phố VI</h1>
+  <nav id="nav">
+    <button id="start" class="sel" disabled>Đang tải…</button>
+    <button id="mmap" hidden>Bản đồ</button>
+    <button id="mkeys" aria-expanded="false" aria-controls="keys">Điều khiển</button>
+    <button id="mabout" aria-expanded="false" aria-controls="about">Giới thiệu</button>
+    <button id="mmeme">Âm thanh meme</button>
+    <button id="mfull">Toàn màn hình</button>
+  </nav>
+  <small>Dữ liệu bản đồ © những người đóng góp OpenStreetMap, giấy phép ODbL</small>
+  </div>
+  <section id="keys" class="panel" hidden><h2>Điều khiển</h2>
+  <dl>
+    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Đi, lái xe</dd><dt><kbd>Shift</kbd> <kbd>Space</kbd></dt><dd>Chạy, nhảy (phanh tay khi lái)</dd>
+    <dt><kbd>Chuột trái</kbd></dt><dd>Đấm, bấm liên tiếp để ra móc</dd><dt><kbd>Chuột phải</kbd> <kbd>Q</kbd></dt><dd>Đá</dd>
+    <dt><kbd>E</kbd></dt><dd>Nói chuyện, mua đồ ăn</dd><dt><kbd>F</kbd> <kbd>H</kbd></dt><dd>Lên xuống xe, bấm còi</dd>
+    <dt><kbd>M</kbd></dt><dd>Bản đồ, đi tới danh thắng</dd><dt><kbd>T</kbd> <kbd>N</kbd></dt><dd>Đổi buổi trong ngày, tắt tiếng</dd>
+  </dl>
+  </section>
+  <section id="about" class="panel" hidden><h2>Giới thiệu</h2>
+  <p><strong>Nội dung hư cấu.</strong> Nhân vật, cửa hàng và sự việc trong game là hư cấu, game chỉ mang tính giải trí. Game có cảnh đánh nhau, lấy xe, hình ảnh thuốc lá, vũ khí và âm thanh có lời lẽ thô tục (tắt được ở mục Âm thanh meme). Khuyến nghị cho người từ 16 tuổi.</p>
+  <p>Dự án cá nhân, miễn phí, phi thương mại, không liên kết với hãng game hay thương hiệu nào.</p>
+  <ul>
+    <li>Bản đồ: © những người đóng góp <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, giấy phép ODbL</li>
+    <li>Hình minh họa, nhạc nền và giọng nói nhân vật: tạo bằng AI (giọng nói: <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">VieNeu-TTS</a>)</li>
+    <li>Âm thanh meme: sưu tầm trên mạng, có giọng người thật, bản quyền thuộc về tác giả. Muốn yêu cầu gỡ, hãy <a href="https://github.com/boyphogach/36_pho_phuong_threejs/issues" target="_blank" rel="noopener">mở issue tại đây</a>.</li>
+    <li>Thư viện <a href="licenses/three-MIT.txt" target="_blank">Three.js</a> (MIT), font <a href="licenses/anton-OFL.txt" target="_blank">Anton</a> và <a href="licenses/barlow-condensed-OFL.txt" target="_blank">Barlow Condensed</a> (OFL)</li>
+  </ul></section>
+</div>
+<div id="load">
+  <img class="slide" src="./assets/1-CKMLQzZp.webp" alt="">
+  <img class="slide" src="./assets/2-DId6AEBL.webp" alt="">
+  <img class="slide" src="./assets/3-Cj1W4MXC.webp" alt="">
+  <img class="slide" src="./assets/4-D4yWKi_v.webp" alt="">
+  <div id="ainote">Nội dung hư cấu, có lời lẽ thô tục, khuyến nghị 16+. Hình minh họa, nhạc và giọng nói tạo bằng AI.</div>
+  <p id="tip"></p>
+  <div id="lbox"><div id="lstate" role="status">Đang tải…</div><div class="lbar"><i id="bar"></i></div></div>
+</div>
+</body>
+</html>
